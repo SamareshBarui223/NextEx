@@ -1,9 +1,11 @@
 import jwt from "jsonwebtoken"
-const isAuthenticated = async(req, resizeBy, next)=>{
+const isAuthenticated = async(req, res, next)=>{
     try{
        const token = req.cookies.token
+       console.log(token)
+       
        if(!token){
-        return resizeBy.status(401).json({
+        return res.status(401).json({
             success: false,
             message: "User not authenticated"
         })
