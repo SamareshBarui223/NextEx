@@ -54,6 +54,7 @@ export const updateTodo = async (req, res)=>{
 
 export const deleteTodo = async(req, res)=>{
     try{
+        const userId = req.id;
       const todoId = req.params.todoId;
       await Todo.findByIdAndDelete(todoId)
       return res.status(200).json({
