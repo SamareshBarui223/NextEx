@@ -3,7 +3,7 @@ export const createTodo = async (req, res) => {
     try {
         const { title, description } = req.body;
         if (!title || !description) {
-            return res.status(403).join({
+            return res.status(400).join({
                 success: false,
                 message: "All fields are required."
             });

@@ -5,13 +5,13 @@ export const register = async (req, res) => {
     try {
         const { fullName, email, password } = req.body
         if (!fullName || !email || !password) {
-            return res.status(403).json({
+            return res.status(400).json({
                 success: false
             })
         }
         const user = await User.findOne({ email })
         if (user) {
-            return res.status(403).json({
+            return res.status(400).json({
                 success: false,
                 message: "This email id is already registered."
             })
@@ -35,14 +35,14 @@ export const login = async (req, res) => {
     try {
         const { email, password } = req.body
         if (!email || !password) {
-            return res.status(403).json({
+            return res.status(400).json({
                 success: false,
                 message: "All fields are required."
             })
         }
         const user = await User.findOne({ email })
         if (!user) {
-            return res.status(403).json({
+            return res.status(400).json({
                 success: false,
                 message: "Incorrect email and password"
             })
@@ -50,7 +50,7 @@ export const login = async (req, res) => {
 
         const isPasswordMatch = await bcrypt.compare(password, user.password)
         if (!isPasswordMatch) {
-            return res.status(403).json({
+            return res.status(400).json({
                 success: false,
                 message: "Incorrect email and password."
             })
